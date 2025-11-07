@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 export default function WeatherRow({ day }) {
   const { valid_date, max_temp, min_temp, pop, wind_spd, weather } = day;
@@ -22,6 +23,11 @@ export default function WeatherRow({ day }) {
           />
         )}
         <span className="desc">{desc}</span>
+      </td>
+      <td>
+        <Link to={`/detail/${valid_date}`} className="link-btn">
+          🔗
+        </Link>
       </td>
     </tr>
   );
